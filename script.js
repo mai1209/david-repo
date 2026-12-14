@@ -266,6 +266,20 @@
   window.addEventListener('resize', placeAll);
   window.addEventListener('load', placeAll);
 
+  // Celular: las marcas de corte de abajo van justo arriba de la línea del pie.
+  // El pie cambia de alto según el idioma y el ancho, así que se mide.
+  var footEl = document.querySelector('.hero-foot');
+  var measureFoot = function () {
+    if (!deco || !hero || !footEl) return;
+    var top = 0, n = footEl;
+    while (n && n !== hero) { top += n.offsetTop; n = n.offsetParent; }
+    if (n === hero) deco.style.setProperty('--foot-h', (hero.offsetHeight - top) + 'px');
+  };
+  measureFoot();
+  window.addEventListener('load', measureFoot);
+  if ('ResizeObserver' in window && footEl) new ResizeObserver(measureFoot).observe(footEl);
+  else window.addEventListener('resize', measureFoot);
+
   // La intro corre una sola vez. Si recargaste más abajo, corre la primera vez que llegás a la portada.
   if (hero && 'IntersectionObserver' in window) {
     var heroIO = new IntersectionObserver(function (entries) {

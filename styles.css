@@ -35,11 +35,13 @@
    ========================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* Fondo azul: es el color que el navegador muestra al rebotar el scroll y detrás de su barra.
+   Cada sección trae su propio fondo. */
+html { scroll-behavior: smooth; background: var(--blue); }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--blue);
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: 16px;
@@ -1559,7 +1561,7 @@ body.menu-open { overflow: hidden; }
   .cross-b { bottom: 29%; }   /* lejos de la línea del pie */
   .crop-tl, .crop-bl { left: 16px; }
   .crop-tr, .crop-br { right: 16px; }
-  .crop-bl, .crop-br { bottom: 200px; }
+  .crop-bl, .crop-br { bottom: calc(var(--foot-h, 121px) + 12px); }   /* justo arriba de la línea del pie, como en escritorio */
   .deco-rec { left: 24px; }
   .deco-tc { right: 24px; }
   .deco-meta, .deco-ratio { display: none; }
@@ -3414,3 +3416,8 @@ html[lang="es"] .lang-btn span[data-l="es"], html[lang="en"] .lang-btn span[data
 .mm-hole nav a em { justify-self: start; margin: 8px 0 0; }
 .mm-hole nav a { padding: 15px 0 14px; }
 .works-title.is-fitted { margin-inline: auto; }
+
+/* Celulares bajos: entre la línea de tiempo y el pie no entran las marcas de corte de abajo */
+@media (max-width: 640px) and (max-height: 630px) {
+  .crop-bl, .crop-br { display: none; }
+}
